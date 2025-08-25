@@ -1,0 +1,51 @@
+<app-navbar></app-navbar>
+<div class="dashboard-wrapper">
+  <h2>Employee Dashboard</h2>
+
+  <!-- Total Spend Card -->
+  <div class="card total-spend">
+    <h3>Total Spends (This Month)</h3>
+    <p>₹ {{ totalSpends }}</p>
+  </div>
+
+  <!-- Claims Summary -->
+  <div class="summary-cards">
+    <div class="card submitted">Submitted: {{ claimsSummary.submitted }}</div>
+    <div class="card review">Under Review: {{ claimsSummary.underReview }}</div>
+    <div class="card approved">Approved: {{ claimsSummary.approved }}</div>
+    <div class="card paid">Paid: {{ claimsSummary.paid }}</div>
+  </div>
+
+  <!-- Recent Expenses Table -->
+  <div class="recent-expenses card">
+    <h3>Recent Expenses</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Amount</th>
+          <th>Status</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (exp of recentExpenses; track exp) {
+          <tr>
+            <td>{{ exp.type }}</td>
+            <td>₹ {{ exp.amount }}</td>
+            <td>{{ exp.status }}</td>
+            <td>{{ exp.date }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Quick Navigation -->
+  <div class="quick-nav">
+    <button class="btn" routerLink="/employee/expense" routerLinkActive="active">➕ Record New Expense</button>
+    <button class="btn" routerLink="/employee/empbooking" routerLinkActive="active">📦 Book Services</button>
+    <button class="btn" routerLink="/employee/emptrack" routerLinkActive="active">📋 Track My Claims</button>
+  </div>
+</div>
+

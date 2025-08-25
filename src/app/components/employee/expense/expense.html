@@ -1,0 +1,135 @@
+
+<app-navbar></app-navbar>
+<div class="container mt-4 expense-page">
+  <div class="row">
+
+    <!-- Left: Form -->
+    <div class="col-md-8">
+      <div class="card p-4 shadow-sm">
+        <h3 class="mb-3">Record New Expense</h3>
+
+        <form [formGroup]="expenseForm" (ngSubmit)="submitExpense()">
+
+          <!-- Expense Type -->
+          <div class="mb-3">
+            <label class="form-label">Expense Type *</label>
+            <select class="form-select" formControlName="type">
+              <option value="">Select Type</option>
+              <option value="Food">Food</option>
+              <option value="Transport">Transport</option>
+              <option value="Internet">Internet</option>
+            </select>
+          </div>
+
+          <!-- Common Fields -->
+          <div class="mb-3">
+            <label class="form-label">Vendor Name *</label>
+            <input type="text" class="form-control" formControlName="vendorName">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Location *</label>
+            <input type="text" class="form-control" formControlName="location">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Date *</label>
+            <input type="date" class="form-control" formControlName="date">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Participants (comma separated)</label>
+            <input type="text" class="form-control" formControlName="participants">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Amount *</label>
+            <input type="number" class="form-control" formControlName="amount">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Payment Method *</label>
+            <select class="form-select" formControlName="paymentMethod">
+              <option value="">Select Method</option>
+              <option value="UPI">UPI</option>
+              <option value="Credit Card">Credit Card</option>
+              <option value="Debit Card">Debit Card</option>
+              <option value="Amex Card">Amex Card</option>
+            </select>
+          </div>
+
+          <!-- Transport Group -->
+          <div formGroupName="transportDetails" *ngIf="expenseForm.get('type')?.value === 'Transport'">
+            <div class="mb-3">
+              <label class="form-label">Source</label>
+              <input type="text" class="form-control" formControlName="source">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Destination</label>
+              <input type="text" class="form-control" formControlName="destination">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">No. of Days</label>
+              <input type="number" class="form-control" formControlName="noOfDays">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Transport Type</label>
+              <select class="form-select" formControlName="transportType">
+                <option value="">Select</option>
+                <option value="Flight">Flight</option>
+                <option value="Train">Train</option>
+                <option value="Cab">Cab</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Internet Group -->
+          <div formGroupName="internetDetails" *ngIf="expenseForm.get('type')?.value === 'Internet'">
+            <div class="mb-3">
+              <label class="form-label">Provider Name</label>
+              <input type="text" class="form-control" formControlName="providerName">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Pack Details</label>
+              <input type="text" class="form-control" formControlName="packDetails">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Duration</label>
+              <input type="text" class="form-control" formControlName="duration">
+            </div>
+          </div>
+
+          <!-- Note -->
+          <div class="mb-3">
+            <label class="form-label">Note</label>
+            <textarea class="form-control" rows="3" formControlName="note"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100" [disabled]="!expenseForm.valid">
+            Submit Expense
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Right: Upload Receipts -->
+    <div class="col-md-4">
+      <div class="card p-4 shadow-sm">
+        <h5>Upload Receipts (max 1MB each)</h5>
+        <input type="file" class="form-control mb-3" multiple (change)="onFilesSelected($event)"
+          accept=".jpg,.jpeg,.png,.pdf">
+
+        <ul class="list-group">
+          <li class="list-group-item d-flex justify-content-between align-items-center"
+            *ngFor="let file of receipts; let i = index">
+            <span>{{ file.name }} - {{ file.size/1024 | number:'1.0-0' }} KB</span>
+            <button type="button" class="btn btn-sm btn-secondary" (click)="removeReceipt(i)">
+              X
+            </button>
+          </li>
+        </ul>
+
+      </div>
+    </div>
+  </div>
+</div>

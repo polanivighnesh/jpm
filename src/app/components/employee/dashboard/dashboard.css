@@ -1,0 +1,82 @@
+.dashboard-wrapper {
+  padding: 30px;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: #f4f6f9;
+  min-height: 100vh;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.total-spend {
+  text-align: center;
+  font-size: 20px;
+  font-weight: 600;
+  color: #4e4376;
+}
+
+.summary-cards {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.summary-cards .card {
+  flex: 1;
+  text-align: center;
+  font-weight: 600;
+  color: white;
+}
+
+.submitted { background: #2196f3; }
+.review { background: #ff9800; }
+.approved { background: #4caf50; }
+.paid { background: #9c27b0; }
+
+.recent-expenses h3 {
+  margin-bottom: 10px;
+}
+
+.recent-expenses table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.recent-expenses th, .recent-expenses td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  text-align: center;
+}
+
+.quick-nav {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.btn {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #4e4376;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #2b5876;
+}
